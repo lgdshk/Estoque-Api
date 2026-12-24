@@ -1,5 +1,5 @@
 const database = require("../database")
-const Organization = require("./organization")
+const organization = require("./organization")
 
 class User {
     constructor() {
@@ -35,10 +35,10 @@ class User {
             },
         })
 
-        this.model.belongsTo(Organization, {
+        this.model.belongsTo(organization, {
             foreignKey: 'organizationId'
         })
-        Organization.hasMany(this.model, {
+        organization.hasMany(this.model, {
             foreignKey: 'organizationId'
         })
     }

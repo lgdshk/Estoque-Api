@@ -1,4 +1,6 @@
 const { Sequelize } = require("sequelize")
+require('dotenv').config()
+
 
 class DataBase {
     constructor() {
@@ -15,5 +17,6 @@ class DataBase {
         })
     }
 }
+
 
 module.exports = new DataBase()

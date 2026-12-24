@@ -51,13 +51,13 @@ class InventoryMovement {
         this.model.belongsTo(Inventory, {
             foreignKey: 'inventoryId'
         })
-        Organization.hasMany(this.model, {
+        User.hasMany(this.model, {
             foreignKey: 'userId'
         })
-        Organization.hasMany(this.model, {
+        Product.hasMany(this.model, {
             foreignKey: 'productId'
         })
-        Organization.hasMany(this.model, {
+        Inventory.hasMany(this.model, {
             foreignKey: 'inventoryId'
         })
     }
