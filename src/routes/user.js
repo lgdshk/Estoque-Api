@@ -1,19 +1,20 @@
 const express = require('express')
+const ApiUser = require('../api/user')
 
 const userRouter = express.Router();
 
 
 // opções do usuario comum
-userRouter.get('/info', () => {})
-userRouter.put('/', () => {})
-userRouter.delete('/', () => {})
+userRouter.get('/info', ApiUser.FindById)
+userRouter.put('/', ApiUser.Update)
+userRouter.delete('/', ApiUser.Delete)
 
 // opções do admin
-userRouter.post('/', () => {})
-userRouter.get('/', () => {})
-userRouter.get('/:id', () => {})
-userRouter.put('/:id', () => {})
-userRouter.delete('/:id', () => {})
+userRouter.post('/', ApiUser.Create)
+userRouter.get('/', ApiUser.FindAll)
+userRouter.get('/:id', ApiUser.FindById)
+userRouter.put('/:id', ApiUser.Update)
+userRouter.delete('/:id', ApiUser.Delete)
 
 
 
