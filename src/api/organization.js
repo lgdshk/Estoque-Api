@@ -5,7 +5,7 @@ class ApiOrganization{
     async FindById(req, res){
         try {
             const { id } = req.params
-            const organization = {} // await service.findById()
+            const organization = { id } // await service.findById()
             
             res.status(200).send({ organization })
         } catch (error){
@@ -15,8 +15,8 @@ class ApiOrganization{
 
     async Create(req, res){
         try {
-            const { id } = req.params
-            const organization = {} // await service.findById()
+            const { name, address, phone, email} = req.body
+            const organization = { name, address, phone, email } // await service.findById()
             
             res.status(200).send({ organization })
         } catch (error){
@@ -27,7 +27,8 @@ class ApiOrganization{
     async Update(req, res){
         try {
             const { id } = req.params
-            const organization = {} // await service.findById()
+            const { name, address, phone, email} = req.body
+            const organization = { id, name, address, phone, email } // await service.findById()
             
             res.status(200).send({ organization })
         } catch (error){
@@ -38,7 +39,7 @@ class ApiOrganization{
     async Delete(req, res){
         try {
             const { id } = req.params
-            const organization = {} // await service.findById()
+            const organization = { id } // await service.findById()
             
             res.status(200).send({ organization })
         } catch (error){

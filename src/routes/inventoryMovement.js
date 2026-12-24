@@ -3,10 +3,10 @@ const ApiInventoryMovement = require('../api/inventoryMovement')
 
 const MovementRouter = express.Router();
 
-MovementRouter.get('/', ApiInventoryMovement.FindAll)
-MovementRouter.get('/:id', ApiInventoryMovement.FindById)
-MovementRouter.post('/', ApiInventoryMovement.Create)
-MovementRouter.put('/:id', ApiInventoryMovement.Update)
-MovementRouter.delete('/:id', ApiInventoryMovement.Delete)
+MovementRouter.get('/:inventoryId', ApiInventoryMovement.FindAll)
+MovementRouter.get('/:inventoryId/:id', ApiInventoryMovement.FindById)
+MovementRouter.post('/:inventoryId', ApiInventoryMovement.Create)
+MovementRouter.put('/:inventoryId/:id', ApiInventoryMovement.Update)
+MovementRouter.delete('/:inventoryId/:id', ApiInventoryMovement.Delete)
 
 module.exports = MovementRouter

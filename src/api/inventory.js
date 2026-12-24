@@ -4,6 +4,7 @@ class ApiInventory{
 
     async FindById(req, res){
         try {
+            const organizationId = 1
             const { id } = req.params
             const inventory = {} // await service.findById()
             
@@ -15,7 +16,7 @@ class ApiInventory{
 
     async FindAll(req, res){
         try {
-
+            const organizationId = 1
             const Inventories = {} // await service.findById()
             
             res.status(200).send({ Inventories })
@@ -26,7 +27,8 @@ class ApiInventory{
 
     async Create(req, res){
         try {
-            const { id } = req.params
+            const organizationId = 1
+            const { name } = req.body
             const inventory = {} // await service.findById()
             
             res.status(200).send({ inventory })
@@ -37,7 +39,9 @@ class ApiInventory{
 
     async Update(req, res){
         try {
+            const organizationId = 1
             const { id } = req.params
+            const { name } = req.body
             const inventory = {} // await service.findById()
             
             res.status(200).send({ inventory })
@@ -48,6 +52,7 @@ class ApiInventory{
 
     async Delete(req, res){
         try {
+            const organizationId = 1
             const { id } = req.params
             const inventory = {} // await service.findById()
             
