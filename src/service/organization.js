@@ -1,4 +1,6 @@
+const generatePassword = require("../fns/generate-password");
 const modelOrganization = require("../model/organization");
+const serviceUser = require("../service/user")
 
 
 class ServiceOrganization {
@@ -22,9 +24,17 @@ class ServiceOrganization {
             { transaction }
         )
 
-        //criar um usuario quando criar uma organização 
+        const password = generatePassword()
+        const user = await serviceUser.Create(
+            organization.id,
+            `Admin ${name}`,
+            email,
+            password,
+            'admin',
+            transaction
+        )
 
-        return organization
+        return { organization, user: {...user.dataValues, password} }
     }
     
     async Update(id, name, address, phone, email, transaction){
