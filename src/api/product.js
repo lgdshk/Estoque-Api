@@ -1,12 +1,12 @@
-
+const serviceProduct = require("../service/product")
 
 class ApiProduct{
 
     async FindById(req, res){
         try {
-            const organizationId = 1 
+            const organizationId = 2 
             const { id } = req.params
-            const Product = { id } // await service.findById()
+            const Product =  await serviceProduct.FindById(organizationId, id)
             
             res.status(200).send({ Product })
         } catch (error){
@@ -16,8 +16,8 @@ class ApiProduct{
 
     async FindAll(req, res){
         try {
-            const organizationId = 1
-            const Products = { organizationId } // await service.findById()
+            const organizationId = 2
+            const Products =  await serviceProduct.FindAll(organizationId)
             
             res.status(200).send({ Products })
         } catch (error){
@@ -27,9 +27,9 @@ class ApiProduct{
 
     async Create(req, res){
         try {
-            const organizationId = 1
+            const organizationId = 2
             const { name, description } = req.body
-            const Product = {} // await service.findById()
+            const Product = await serviceProduct.Create(organizationId, name, description)
             
             res.status(200).send({ Product })
         } catch (error){
@@ -39,9 +39,10 @@ class ApiProduct{
 
     async Update(req, res){
         try {
-            const organizationId = 1
-            const { id, name, description } = req.params
-            const Product = {} // await service.findById()
+            const organizationId = 2
+            const { id } = req.params
+            const { name, description } = req.body
+            const Product =  await serviceProduct.Update(organizationId, id, name, description)
             
             res.status(200).send({ Product })
         } catch (error){
@@ -51,9 +52,9 @@ class ApiProduct{
 
     async Delete(req, res){
         try {
-            const organizationId = 1
+            const organizationId = 2
             const { id } = req.params
-            const Product = {} // await service.findById()
+            const Product =  await serviceProduct.Delete(organizationId, id)
             
             res.status(200).send({ Product })
         } catch (error){
