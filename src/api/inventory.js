@@ -1,12 +1,12 @@
-
+const serviceInventory = require("../service/inventory")
 
 class ApiInventory{
 
     async FindById(req, res){
         try {
-            const organizationId = 1
+            const organizationId = 2
             const { id } = req.params
-            const inventory = {} // await service.findById()
+            const inventory =  await serviceInventory.FindById(organizationId, id)
             
             res.status(200).send({ inventory })
         } catch (error){
@@ -16,8 +16,8 @@ class ApiInventory{
 
     async FindAll(req, res){
         try {
-            const organizationId = 1
-            const Inventories = {} // await service.findById()
+            const organizationId = 2
+            const Inventories = await serviceInventory.FindAll(organizationId)
             
             res.status(200).send({ Inventories })
         } catch (error){
@@ -27,9 +27,9 @@ class ApiInventory{
 
     async Create(req, res){
         try {
-            const organizationId = 1
+            const organizationId = 2
             const { name } = req.body
-            const inventory = {} // await service.findById()
+            const inventory = await serviceInventory.Create(organizationId, name)
             
             res.status(200).send({ inventory })
         } catch (error){
@@ -39,10 +39,10 @@ class ApiInventory{
 
     async Update(req, res){
         try {
-            const organizationId = 1
+            const organizationId = 2
             const { id } = req.params
             const { name } = req.body
-            const inventory = {} // await service.findById()
+            const inventory = await serviceInventory.Update(organizationId, id, name)
             
             res.status(200).send({ inventory })
         } catch (error){
@@ -52,9 +52,9 @@ class ApiInventory{
 
     async Delete(req, res){
         try {
-            const organizationId = 1
+            const organizationId = 2
             const { id } = req.params
-            const inventory = {} // await service.findById()
+            const inventory = await serviceInventory.Delete(organizationId, id)
             
             res.status(200).send({ inventory })
         } catch (error){
