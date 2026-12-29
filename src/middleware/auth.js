@@ -1,6 +1,6 @@
 const  jwt  = require("jsonwebtoken")
 const serviceUser = require("../service/user")
-const secretKey = "MeuSegredoForte"
+const secretKey = process.env.JWT_SECRET;
 
 function authMiddleware(role){
     return (req, res, next) => {

@@ -5,7 +5,7 @@ const organization = require("../model/organization");
 
 const roles = ['admin', 'employee']
 const salt = 12
-const secretKey = "MeuSegredoForte"
+const secretKey = process.env.JWT_SECRET;
 
 class ServiceUser{
     async FindAll(organizationId, transaction){
@@ -98,7 +98,7 @@ class ServiceUser{
                 organizationId: user.organizationId
             }, secretKey, { expiresIn: 60 * 60 } )
         } else {
-            throw new Error("Favor informar email e senha")
+            throw new Error("Email ou senha inválidos")
         }
     }
 

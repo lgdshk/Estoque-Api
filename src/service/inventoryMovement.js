@@ -41,7 +41,7 @@ class ServiceInventoryMovement{
         const oldInventoryMovement = await this.FindById( inventoryId, id)
 
         if(!oldInventoryMovement){
-            throw new Error("Produto não encontrado")
+            throw new Error("Movimentação não encontrada")
         }
 
         if (type && !movementsTypes.includes(type)){
@@ -58,7 +58,7 @@ class ServiceInventoryMovement{
         const oldInventoryMovement = await this.FindById( inventoryId, id)
 
         if(!oldInventoryMovement){
-            throw new Error("Estoque não encontrado")
+            throw new Error("Movimentação não encontrada")
         }
 
         await oldInventoryMovement.destroy({ transaction })

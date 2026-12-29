@@ -46,7 +46,7 @@ class ServiceInventory{
         )
 
         if(!oldInventory){
-            throw new Error("Produto não encontrado")
+            throw new Error("Estoque não encontrado")
         }
 
         oldInventory.name = name || oldInventory.name
