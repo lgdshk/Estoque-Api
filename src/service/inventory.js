@@ -1,11 +1,22 @@
+const getProductMovements = require("../fns/get-product-movements")
 const modelInventory = require("../model/inventory")
+const inventoryMovement = require("./inventoryMovement")
 
 class ServiceInventory{
     async FindById(organizationId, id, transaction){
-        return modelInventory.findOne(
+        const inventory = await modelInventory.findOne(
             {where: {organizationId, id}},
             { transaction }
         )
+
+        if(!inventory){
+            throw new Error("Estoque não encontrado")
+        }
+
+        const movements = await inventoryMovement.FindAll(inventory.id)
+
+        const result = getProductMovements(movements)
+        return { ...inventory.dataValues, ...result }
     }
 
     async FindAll(organizationId, transaction){

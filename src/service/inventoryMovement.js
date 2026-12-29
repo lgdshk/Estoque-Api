@@ -1,4 +1,5 @@
 const modelInventory = require("../model/inventoryMovement")
+const product = require("../model/product")
 
 const movementsTypes = ['out', 'in']
 
@@ -12,8 +13,8 @@ class ServiceInventoryMovement{
 
     async FindAll( inventoryId, transaction){
         return modelInventory.findAll(
-            { where: { inventoryId }},
-            { transaction }
+            { where: { inventoryId}, include: {model: product}  },
+            { transaction}
         )
     }
 
