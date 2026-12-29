@@ -1,9 +1,11 @@
 const modelUser = require("../model/user");
 const bcrypt = require('bcrypt')
+const jwt = require("jsonwebtoken");
+const organization = require("../model/organization");
 
 const roles = ['admin', 'employee']
 const salt = 12
-
+const secretKey = "MeuSegredoForte"
 
 class ServiceUser{
     async FindAll(organizationId, transaction){
@@ -73,7 +75,32 @@ class ServiceUser{
 
     }
 
-    // async Login(){}
+    async Login(email, password, transaction){
+        if(!email || !password){
+            throw new Error("Favor informar email e senha")
+        }
+        
+        const user = await modelUser.findOne(
+            { where: { email }},
+            { transaction }
+        )
+
+        if(!user){
+            throw new Error("Email ou senha inválidos")
+        }
+
+        const verify = await bcrypt.compare(password, user.password)
+
+        if(verify){
+            return jwt.sign({
+                id: user.id,
+                role: user.role,
+                organizationId: user.organizationId
+            }, secretKey, { expiresIn: 60 * 60 } )
+        } else {
+            throw new Error("Favor informar email e senha")
+        }
+    }
 
     // async Verify(){}
 }

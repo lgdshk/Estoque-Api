@@ -5,13 +5,14 @@ const organizationRouter = require('./src/routes/organization')
 const inventoryRouter = require('./src/routes/inventory')
 const MovementRouter = require('./src/routes/inventoryMovement')
 const productRouter = require('./src/routes/product')
+const apiUser = require("./src/api/user")
 
 const port = 3000
 const app = express()
 
 app.use(express.json())
 
-app.use('/api/v1/login', () => {})
+app.use('/api/v1/login', apiUser.Login)
 
 app.use('/api/v1/user', userRouter)
 app.use('/api/v1/organization', organizationRouter)
