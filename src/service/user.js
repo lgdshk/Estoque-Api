@@ -102,7 +102,11 @@ class ServiceUser{
         }
     }
 
-    // async Verify(){}
+    async Verify(id, role, transaction){
+        return modelUser.findOne(
+            { where: { id, role }, transaction }
+        )
+    }
 }
 
 module.exports = new ServiceUser();

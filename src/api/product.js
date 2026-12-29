@@ -4,7 +4,7 @@ class ApiProduct{
 
     async FindById(req, res){
         try {
-            const organizationId = 2 
+            const organizationId = req.session.organizationId 
             const { id } = req.params
             const Product =  await serviceProduct.FindById(organizationId, id)
             
@@ -16,7 +16,7 @@ class ApiProduct{
 
     async FindAll(req, res){
         try {
-            const organizationId = 2
+            const organizationId = req.session.organizationId
             const Products =  await serviceProduct.FindAll(organizationId)
             
             res.status(200).send({ Products })
@@ -27,7 +27,7 @@ class ApiProduct{
 
     async Create(req, res){
         try {
-            const organizationId = 2
+            const organizationId = req.session.organizationId
             const { name, description } = req.body
             const Product = await serviceProduct.Create(organizationId, name, description)
             
@@ -39,7 +39,7 @@ class ApiProduct{
 
     async Update(req, res){
         try {
-            const organizationId = 2
+            const organizationId = req.session.organizationId
             const { id } = req.params
             const { name, description } = req.body
             const Product =  await serviceProduct.Update(organizationId, id, name, description)
@@ -52,7 +52,7 @@ class ApiProduct{
 
     async Delete(req, res){
         try {
-            const organizationId = 2
+            const organizationId = req.session.organizationId
             const { id } = req.params
             const Product =  await serviceProduct.Delete(organizationId, id)
             
