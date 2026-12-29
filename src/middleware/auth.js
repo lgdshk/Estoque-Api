@@ -20,7 +20,7 @@ function authMiddleware(role){
 
             const verify = await serviceUser.Verify(decoded.id, decoded.role)
 
-            if(!verify || (role && role === decoded.role)){
+            if(!verify || (role && !role.includes(decoded.role))){
                 res.status(401).json({ msg: "Permissão negada - Sem permissão" })
                 return
             }

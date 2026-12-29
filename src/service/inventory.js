@@ -40,7 +40,10 @@ class ServiceInventory{
     }
 
     async Update(organizationId, id, name, transaction){
-        const oldInventory = await this.FindById(organizationId, id)
+        const oldInventory =await modelInventory.findOne(
+            {where: {organizationId, id}},
+            { transaction }
+        )
 
         if(!oldInventory){
             throw new Error("Produto não encontrado")
@@ -52,7 +55,10 @@ class ServiceInventory{
     }
 
     async Delete(organizationId, id, transaction){
-        const oldInventory = await this.FindById(organizationId, id)
+        const oldInventory = await modelInventory.findOne(
+            {where: {organizationId, id}},
+            { transaction }
+        )
 
         if(!oldInventory){
             throw new Error("Estoque não encontrado")
