@@ -1,3 +1,4 @@
+require('dotenv').config()
 const  jwt  = require("jsonwebtoken")
 const serviceUser = require("../service/user")
 const secretKey = process.env.JWT_SECRET;

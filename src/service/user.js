@@ -1,3 +1,4 @@
+require('dotenv').config()
 const modelUser = require("../model/user");
 const bcrypt = require('bcrypt')
 const jwt = require("jsonwebtoken");
